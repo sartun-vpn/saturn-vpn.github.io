@@ -14,7 +14,5 @@
     </filter>
   </defs>
   <rect x="20" y="20" width="472" height="472" rx="112" fill="url(#bg)"/>
-  <path d="M256 96 L392 150 C392 268 350 356 256 416 C162 356 120 268 120 150 Z" fill="#FFFFFF" filter="url(#soft)"/>
-  <path d="M256 168 L322 248 H282 V314 H230 V248 H190 Z" fill="url(#arrow)"/>
-  <circle cx="256" cy="348" r="19" fill="url(#arrow)"/>
+  <g transform="translate(256,256) scale(1.0) translate(-202,-256)"><path d="M310 92 A170 170 0 1 0 310 420 A180 180 0 0 1 310 92 Z" fill="#FFFFFF"/><path d="M350 174 a16 16 0 1 0 0.1 0 Z" fill="#FFFFFF"/></g>
 </svg>

@@ -23,7 +23,7 @@ features:
   - icon: ⚡
     title: One-Command Self-Hosting
     details: Deploy sp-panel on any Debian or Ubuntu server with a single command — automatic TLS via Caddy, Let's Encrypt ACME, TOTP 2FA, backups, and updates with rollback.
-  - icon: 🛡️
+  - icon: 🌙
     title: SARPROTO v0.2.0 Protocol
     details: Rust-based QUIC v1 + TLS 1.3 tunnel with channel-bound Ed25519 device authentication, replay defense, IPv6 SOCKS5 proxy, and server-side SSRF egress protection.
   - icon: 🖥️
