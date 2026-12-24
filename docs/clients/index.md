@@ -1,6 +1,6 @@
 # Cross-Platform Clients Matrix
 
-All four **SarTun** clients share a common portable `.NET 10` core ([`st-client-shared`](/clients/shared-core)), unified design language (`UiContract`), and dual `sar://` / `tt://` deep-link compatibility.
+All four **Saturn** clients share a common portable `.NET 10` core ([`saturn-client-shared`](/clients/shared-core)), unified design language (`UiContract`), and dual `saturn://` / `saturn://` / `tt://` deep-link compatibility.
 
 | Feature | Windows (`v2.0.0`) | macOS (`v2.0.0`) | Android (`v2.0.0`) | iOS (`v2.0.0`) |
 | --- | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ All four **SarTun** clients share a common portable `.NET 10` core ([`st-client-
 | **Proxy Mode (`Apps & Web`)** | Yes (WinINet + HTTP/SOCKS5 router) | Yes (`networksetup` + HTTP/SOCKS5 router) | TUN only (`SupportsProxyMode = false`) | TUN only (`SupportsProxyMode = false`) |
 | **TUN Mode (`Whole Device`)** | Yes (Wintun, UAC) | Yes (`osascript` elevation) | Yes (`VpnService`) | Yes (`NEPacketTunnelProvider`) |
 | **Secret Storage** | Windows DPAPI | macOS Keychain (`security -i`) | Android Keystore (AES-256-GCM) | iOS Keychain Sharing (`SecKeyChain`) |
-| **Deep Links** | `sar://` & `tt://` | `sar://` & `tt://` | `sar://` & `tt://` | `sar://` & `tt://` |
+| **Deep Links** | `saturn://`, `saturn://` & `tt://` | `saturn://`, `saturn://` & `tt://` | `saturn://`, `saturn://` & `tt://` | `saturn://`, `saturn://` & `tt://` |
 | **Kill Switch** | Yes (preserved on reconnect) | Yes (preserved on reconnect) | Yes (`VpnService` config) | Yes (`NEOnDemandRuleConnect`) |
 | **Themes** | Dark / Light / System | Dark / Light / System | Dark / Light | Dark / Light |
 | **Accessibility** | Tooltips & keyboard nav | Tooltips & labels | TalkBack `ContentDescription` | VoiceOver `AccessibilityLabel` |
