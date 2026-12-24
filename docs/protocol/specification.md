@@ -1,24 +1,24 @@
-# Wire Specification (`v0.2.0` MVP)
+# Wire Specification (`v0.3.0` MVP)
 
-SARPROTO carries control messages, proxied TCP streams, and framed datagrams over **QUIC v1** (RFC 9000) with **TLS 1.3** (RFC 8446).
+SARTUN carries control messages, proxied TCP streams, and framed datagrams over **QUIC v1** (RFC 9000) with **TLS 1.3** (RFC 8446).
 
 ## Transport Parameters
 
 - **Primary transport:** QUIC v1 over UDP (`quinn` + `rustls` with `ring` provider)
-- **ALPN:** `sarproto/1`
+- **ALPN:** `sartun/1`
 - **Keepalive interval:** 10 s
 - **Idle timeout:** 60 s
 - **Server identity:** Ed25519 keypair wrapped in a deterministic self-signed X.509 certificate (`server-cert.der`), pinned on the client via `--pin-file`
 - **Device identity:** Per-device Ed25519 keypair registered via `--device-pub` or a one-use server-signed `EnrollmentGrant`
 
-## Channel-Bound Authentication (`sarproto-auth-v2`)
+## Channel-Bound Authentication (`sartun-auth-v2`)
 
 Both endpoints derive a 32-byte channel binding token from the active TLS 1.3 session using RFC 8446 §7.5:
 
 ```text
 channel_binding = export_keying_material(
     length  = 32,
-    label   = b"EXPORTER-sarproto-auth-v1",
+    label   = b"EXPORTER-sartun-auth-v1",
     context = b""
 )
 ```
@@ -26,7 +26,7 @@ channel_binding = export_keying_material(
 The client signs the following transcript with its Ed25519 private key:
 
 ```text
-b"sarproto-auth-v2"
+b"sartun-auth-v2"
   || version:u8
   || device_pubkey[32]
   || session_nonce[16]      // CSPRNG per handshake (OsRng)

@@ -5,16 +5,16 @@ Requires **Debian** or **Ubuntu** (x86-64 or ARM64) with `systemd` and Python 3.
 ## Quick Install (IP Only, No Domain)
 
 ```bash
-curl -fsSL -o /tmp/sp-bootstrap.sh https://github.com/sarproto/sp-panel/releases/latest/download/bootstrap.sh
-sudo bash /tmp/sp-bootstrap.sh
+curl -fsSL -o /tmp/st-bootstrap.sh https://github.com/sartun-vpn/st-panel/releases/latest/download/bootstrap.sh
+sudo bash /tmp/st-bootstrap.sh
 ```
 
-The installer verifies the release archive's SHA-256 checksum, starts the panel on `http://SERVER-IP:8080/sp/`, and writes initial credentials to `/root/sp-signin.txt` (`umask 077`).
+The installer verifies the release archive's SHA-256 checksum, starts the panel on `http://SERVER-IP:8080/st/`, and writes initial credentials to `/root/st-signin.txt` (`umask 077`).
 
 Reprint the panel URL anytime:
 
 ```bash
-sudo sp info
+sudo st info
 ```
 
 ## Managed HTTPS with Caddy (`--domain`)
@@ -22,8 +22,8 @@ sudo sp info
 Point your DNS record to the server and open **TCP 80 and 443**, then run:
 
 ```bash
-curl -fsSL -o /tmp/sp-bootstrap.sh https://github.com/sarproto/sp-panel/releases/latest/download/bootstrap.sh
-sudo bash /tmp/sp-bootstrap.sh --domain panel.example.com
+curl -fsSL -o /tmp/st-bootstrap.sh https://github.com/sartun-vpn/st-panel/releases/latest/download/bootstrap.sh
+sudo bash /tmp/st-bootstrap.sh --domain panel.example.com
 ```
 
 Because Caddy owns port 443 for the admin UI, the VPN endpoint defaults to port **8443** (TCP, plus UDP for HTTP/3).
@@ -48,23 +48,23 @@ sudo bash install.sh --source "$PWD" --domain panel.example.com
 If you lose your password, TOTP authenticator, or get locked out by the IP allowlist, run from the server console:
 
 ```bash
-sudo -u sp env SP_STATE=/var/lib/sp \
-  /opt/sp/venv/bin/python /opt/sp/app.py --reset-login --clear-totp --clear-allowlist
+sudo -u st env ST_STATE=/var/lib/st \
+  /opt/st/venv/bin/python /opt/st/app.py --reset-login --clear-totp --clear-allowlist
 ```
 
-Add `--path /sp` to reset the custom panel path as well.
+Add `--path /st` to reset the custom panel path as well.
 
 ## Updating & Rollback
 
 ```bash
-sp version
-sudo sp update
-sudo sp update --version 26.12.24
+st version
+sudo st update
+sudo st update --version 26.12.24
 ```
 
-If an update fails to start `sp.service`, the installer automatically restores the previous snapshot. To recover manually:
+If an update fails to start `st.service`, the installer automatically restores the previous snapshot. To recover manually:
 
 ```bash
-sudo sp recover
-journalctl -u sp -n 50 --no-pager
+sudo st recover
+journalctl -u st -n 50 --no-pager
 ```

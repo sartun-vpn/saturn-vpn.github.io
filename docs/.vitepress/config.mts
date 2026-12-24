@@ -1,47 +1,47 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: 'SarProto',
+  title: 'SarTun',
   description: 'Open-source modern VPN ecosystem — QUIC/TLS 1.3 protocol, self-hosted web control panel, and native clients for Windows, macOS, Android, and iOS.',
   lang: 'en-US',
   cleanUrls: true,
   lastUpdated: true,
   appearance: 'dark',
   sitemap: {
-    hostname: 'https://sarproto.github.io',
+    hostname: 'https://sartun-vpn.github.io',
   },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#0B0F1A' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:site_name', content: 'SarProto' }],
-    ['meta', { property: 'og:title', content: 'SarProto — Open-Source VPN Ecosystem' }],
+    ['meta', { property: 'og:site_name', content: 'SarTun' }],
+    ['meta', { property: 'og:title', content: 'SarTun — Open-Source VPN Ecosystem' }],
     ['meta', { property: 'og:description', content: 'QUIC/TLS 1.3 stealth tunnel protocol, self-hosted web control panel, and native clients for Windows, macOS, Android, and iOS.' }],
-    ['meta', { property: 'og:url', content: 'https://sarproto.github.io/' }],
-    ['meta', { property: 'og:image', content: 'https://sarproto.github.io/og-image.png' }],
+    ['meta', { property: 'og:url', content: 'https://sartun-vpn.github.io/' }],
+    ['meta', { property: 'og:image', content: 'https://sartun-vpn.github.io/og-image.png' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:title', content: 'SarProto — Open-Source VPN Ecosystem' }],
+    ['meta', { name: 'twitter:title', content: 'SarTun — Open-Source VPN Ecosystem' }],
     ['meta', { name: 'twitter:description', content: 'QUIC/TLS 1.3 tunnel protocol, self-hosted control panel, and native cross-platform VPN clients.' }],
-    ['meta', { name: 'twitter:image', content: 'https://sarproto.github.io/og-image.png' }],
+    ['meta', { name: 'twitter:image', content: 'https://sartun-vpn.github.io/og-image.png' }],
     [
       'script',
       { type: 'application/ld+json' },
       JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
-        name: 'SarProto',
+        name: 'SarTun',
         applicationCategory: 'SecurityApplication',
         operatingSystem: 'Linux, Windows, macOS, Android, iOS',
-        url: 'https://sarproto.github.io/',
-        description: 'Open-source VPN ecosystem combining the SARPROTO QUIC/TLS 1.3 protocol, sp-panel self-hosted control panel, and native clients for Windows, macOS, Android, and iOS.',
+        url: 'https://sartun-vpn.github.io/',
+        description: 'Open-source VPN ecosystem combining the SARTUN QUIC/TLS 1.3 protocol, st-panel self-hosted control panel, and native clients for Windows, macOS, Android, and iOS.',
         license: 'https://opensource.org/licenses/MIT',
-        codeRepository: 'https://github.com/sarproto',
+        codeRepository: 'https://github.com/sartun-vpn',
       }),
     ],
   ],
   themeConfig: {
     logo: '/logo.svg',
-    siteTitle: 'SarProto',
+    siteTitle: 'SarTun',
     search: {
       provider: 'local',
     },
@@ -54,13 +54,13 @@ export default defineConfig({
       {
         text: 'Releases',
         items: [
-          { text: 'SARPROTO Protocol (v0.2.0)', link: 'https://github.com/sarproto/sarproto/releases/latest' },
-          { text: 'sp-panel (26.12.24)', link: 'https://github.com/sarproto/sp-panel/releases/latest' },
-          { text: 'Windows Client (v1.2.0)', link: 'https://github.com/sarproto/sp-client-windows/releases/latest' },
-          { text: 'macOS Client (v1.2.0)', link: 'https://github.com/sarproto/sp-client-macos/releases/latest' },
-          { text: 'Android Client (v1.2.0)', link: 'https://github.com/sarproto/sp-client-android/releases/latest' },
-          { text: 'iOS Client (v1.2.0)', link: 'https://github.com/sarproto/sp-client-ios/releases/latest' },
-          { text: 'Shared Core (v1.2.0)', link: 'https://github.com/sarproto/sp-client-shared/releases/latest' },
+          { text: 'SARTUN Protocol (v0.3.0)', link: 'https://github.com/sartun-vpn/sartun/releases/latest' },
+          { text: 'st-panel (26.12.24)', link: 'https://github.com/sartun-vpn/st-panel/releases/latest' },
+          { text: 'Windows Client (v2.0.0)', link: 'https://github.com/sartun-vpn/st-client-windows/releases/latest' },
+          { text: 'macOS Client (v2.0.0)', link: 'https://github.com/sartun-vpn/st-client-macos/releases/latest' },
+          { text: 'Android Client (v2.0.0)', link: 'https://github.com/sartun-vpn/st-client-android/releases/latest' },
+          { text: 'iOS Client (v2.0.0)', link: 'https://github.com/sartun-vpn/st-client-ios/releases/latest' },
+          { text: 'Shared Core (v2.0.0)', link: 'https://github.com/sartun-vpn/st-client-shared/releases/latest' },
         ],
       },
     ],
@@ -74,7 +74,7 @@ export default defineConfig({
         ],
       },
       {
-        text: 'SARPROTO Protocol',
+        text: 'SARTUN Protocol',
         items: [
           { text: 'Overview', link: '/protocol/' },
           { text: 'Wire Specification (v0.2)', link: '/protocol/specification' },
@@ -83,7 +83,7 @@ export default defineConfig({
         ],
       },
       {
-        text: 'Control Panel (sp-panel)',
+        text: 'Control Panel (st-panel)',
         items: [
           { text: 'Overview', link: '/panel/' },
           { text: 'Installation', link: '/panel/installation' },
@@ -111,15 +111,15 @@ export default defineConfig({
       },
     ],
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/sarproto' },
+      { icon: 'github', link: 'https://github.com/sartun-vpn' },
     ],
     editLink: {
-      pattern: 'https://github.com/sarproto/sarproto.github.io/edit/main/docs/:path',
+      pattern: 'https://github.com/sartun-vpn/sartun-vpn.github.io/edit/main/docs/:path',
       text: 'Edit this page on GitHub',
     },
     footer: {
-      message: 'Released under the MIT License (clients & protocol) and Apache-2.0 (sp-panel & TrustTunnel engine).',
-      copyright: 'Copyright © 2026 SarProto Contributors',
+      message: 'Released under the MIT License (clients & protocol) and Apache-2.0 (st-panel & TrustTunnel engine).',
+      copyright: 'Copyright © 2026 SarTun Contributors',
     },
   },
 })

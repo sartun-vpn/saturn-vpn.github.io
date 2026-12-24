@@ -1,6 +1,6 @@
-# SARPROTO Protocol Overview
+# SARTUN Protocol Overview
 
-**SARPROTO** (`sarproto/sarproto`, latest release **`v0.2.0`**) is an open-source, self-contained encrypted tunnel protocol implemented in **Rust**. It uses standard **QUIC v1**, **TLS 1.3**, and **Ed25519** device identity to deliver reliable, censorship-resistant transport without custom cryptography.
+**SARTUN** (`sartun-vpn/sartun`, latest release **`v0.3.0`**) is an open-source, self-contained encrypted tunnel protocol implemented in **Rust**. It uses standard **QUIC v1**, **TLS 1.3**, and **Ed25519** device identity to deliver reliable, censorship-resistant transport without custom cryptography.
 
 ## Design Goals
 
@@ -14,12 +14,12 @@
 
 | Crate | Purpose |
 | --- | --- |
-| `crates/sarproto-core` | Wire codecs (8-byte datagram header, framed control stream), `sarproto-auth-v2` TLS-bound transcript, one-use `EnrollmentGrant`, bounded replay-protected `AuthServer` |
-| `crates/sarproto-node` | `quinn` + `rustls` (`ring`) transport, deterministic Ed25519 server certs, M2 datagram echo, M3 SOCKS5-over-QUIC TCP proxy (IPv4/IPv6/domain), `sarproto-server` & `sarproto-client` CLIs |
+| `crates/sartun-core` | Wire codecs (8-byte datagram header, framed control stream), `sartun-auth-v2` TLS-bound transcript, one-use `EnrollmentGrant`, bounded replay-protected `AuthServer` |
+| `crates/sartun-node` | `quinn` + `rustls` (`ring`) transport, deterministic Ed25519 server certs, M2 datagram echo, M3 SOCKS5-over-QUIC TCP proxy (IPv4/IPv6/domain), `sartun-server` & `sartun-client` CLIs |
 
-## What Works in v0.2.0
+## What Works in v0.3.0
 
-- TLS 1.3 channel-bound mutual auth (`EXPORTER-sarproto-auth-v1`) on Stream 0
+- TLS 1.3 channel-bound mutual auth (`EXPORTER-sartun-auth-v1`) on Stream 0
 - Bounded replay cache and consumed `EnrollmentGrant` nonce tracking
 - RFC 1928 SOCKS5 proxy over QUIC bidirectional streams (IPv4, IPv6, domains) with proper half-close propagation and connect status bytes
 - Server-side SSRF egress ACL (`--allow-private` opt-out)

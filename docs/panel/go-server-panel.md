@@ -1,24 +1,24 @@
-# Go Server Panel (`sp-server-panel`)
+# Go Server Panel (`st-server-panel`)
 
-`sp-server-panel` is an independent, zero-dependency **Go** control panel living inside `sarproto/sp-panel/sp-server-panel/`. It uses only the Go standard library (0 third-party Go modules), embeds its HTML/CSS/JS frontend into a single static binary, and isolates every **Inbound** as its own Endpoint process and certificate bundle.
+`st-server-panel` is an independent, zero-dependency **Go** control panel living inside `sartun-vpn/st-panel/st-server-panel/`. It uses only the Go standard library (0 third-party Go modules), embeds its HTML/CSS/JS frontend into a single static binary, and isolates every **Inbound** as its own Endpoint process and certificate bundle.
 
 ## Installation on Linux
 
-Download `sp-server-panel-install.sh`, the matching `sp-linux-{amd64,arm64}.tar.xz` archive, and its checksum from [sp-panel Releases](https://github.com/sarproto/sp-panel/releases/latest), then run:
+Download `st-server-panel-install.sh`, the matching `st-linux-{amd64,arm64}.tar.xz` archive, and its checksum from [st-panel Releases](https://github.com/sartun-vpn/st-panel/releases/latest), then run:
 
 ```bash
-sudo bash sp-server-panel-install.sh /absolute/path/to/sp-linux-amd64.tar.xz
+sudo bash st-server-panel-install.sh /absolute/path/to/st-linux-amd64.tar.xz
 ```
 
-The installer downloads the pinned Endpoint (`v1.3.1`), verifies SHA-256, selects a free admin port, creates a dedicated unprivileged `sp-server-panel` systemd service, and writes initial credentials to `/etc/sp-server-panel/sign-in` (root-only). Re-running upgrades the binary cleanly while preserving state.
+The installer downloads the pinned Endpoint (`v1.3.1`), verifies SHA-256, selects a free admin port, creates a dedicated unprivileged `st-server-panel` systemd service, and writes initial credentials to `/etc/st-server-panel/sign-in` (root-only). Re-running upgrades the binary cleanly while preserving state.
 
 ## Running Locally (Development)
 
 ```bash
 go run . init
-go run . serve -endpoint /absolute/path/to/sp_endpoint
+go run . serve -endpoint /absolute/path/to/st_endpoint
 # With existing TLS certificate:
-go run . serve -listen 127.0.0.1:8443 -tls-cert chain.pem -tls-key key.pem -endpoint /path/to/sp_endpoint
+go run . serve -listen 127.0.0.1:8443 -tls-cert chain.pem -tls-key key.pem -endpoint /path/to/st_endpoint
 ```
 
 ## Key Features
@@ -26,28 +26,28 @@ go run . serve -listen 127.0.0.1:8443 -tls-cert chain.pem -tls-key key.pem -endp
 - **Isolated Multi-Inbound Architecture:** Each Inbound runs its own Endpoint process, certificate bundle (per-Inbound private CA whose signing key is discarded after issuance), and credentials.
 - **Client Self-Service Portal (`/client`):** Clients sign in with their VPN credentials to view status, expiry, byte quota, usage totals, active sessions, and copy their own connection link. Uses read-only metrics queries so `GET /client` never mutates state.
 - **Quotas & Expiry:** Optional byte quotas (rx + tx) and expiry timestamps remove credentials and stop the affected Inbound automatically. Supports bulk creation (up to 50 clients), bulk edit/enable/disable/delete, tag filtering, copy, move, and password rotation.
-- **Security:** PBKDF2-SHA256 verification unlocked outside `p.mu`, bounded 256-IP login rate limiter with oldest-entry eviction, TOTP 2FA (clears `sp_session` cookie on toggle), CIDR IP allowlist, HSTS under TLS, and 128-event admin audit log.
+- **Security:** PBKDF2-SHA256 verification unlocked outside `p.mu`, bounded 256-IP login rate limiter with oldest-entry eviction, TOTP 2FA (clears `st_session` cookie on toggle), CIDR IP allowlist, HSTS under TLS, and 128-event admin audit log.
 - **Backups:** Online & offline snapshots with SHA-256 verification, automatic daily/weekly scheduling (pruned to the 7 newest copies), and pre-restore recovery backups.
 
 ## CLI Recovery & Backup Commands
 
 ```bash
 # Reset password, clear TOTP & IP allowlist
-sudo systemctl stop sp-server-panel
-sudo -u sp-server-panel sp reset-password -state /var/lib/sp-server-panel
-sudo systemctl start sp-server-panel
+sudo systemctl stop st-server-panel
+sudo -u st-server-panel st reset-password -state /var/lib/st-server-panel
+sudo systemctl start st-server-panel
 
 # Offline backups
-sp backup -state /path/to/stopped-state -archive /private/path/panel.backup
-sp verify-backup -archive /private/path/panel.backup
-sp restore-backup -state /path/to/new-state -archive /private/path/panel.backup
+st backup -state /path/to/stopped-state -archive /private/path/panel.backup
+st verify-backup -archive /private/path/panel.backup
+st restore-backup -state /path/to/new-state -archive /private/path/panel.backup
 ```
 
 ## Building from Source
 
 ```bash
-cd sp-server-panel
+cd st-server-panel
 go vet ./...
 go test -race ./...
-CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=26.12.24" -o sp .
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=26.12.24" -o st .
 ```
