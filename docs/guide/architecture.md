@@ -8,11 +8,11 @@ The **Saturn** ecosystem separates control plane administration, transport engin
 │  saturn-panel (Python/Flask + Caddy/ACME + Xray)   │   saturn-server-panel   │
 │  Single-endpoint rich routing & backups        │   Go zero-dep panel │
 └───────────────────────────────┬──────────────────────────────────────┘
-                                │ generates saturn://, saturn://, tt://, TOML, subs
+                                │ generates saturn://, saturn://, saturn://, TOML, subs
                                 ▼
 ┌──────────────────────────────────────────────────────────────────────┐
 │                         Transport Layer                              │
-│  TrustTunnel v1.3.1 / Client v1.3.0 (Apache-2.0, HTTP/2 & HTTP/3)    │
+│  Saturn v1.3.1 / Client v1.3.0 (Apache-2.0, HTTP/2 & HTTP/3)    │
 │  SATURN v0.3.0 (Rust QUIC v1 + TLS 1.3 + Ed25519 + SOCKS5/IPv6)    │
 └───────────────────────────────┬──────────────────────────────────────┘
                                 │
@@ -33,12 +33,12 @@ The **Saturn** ecosystem separates control plane administration, transport engin
 
 `saturn-panel` ships two deployment models in one repository:
 
-- **Primary Python panel** (`app.py`, Waitress, systemd) — manages one TrustTunnel endpoint, Xray-core routing/cascades, geodata files, Let's Encrypt ACME renewal (`saturn-acme.timer`), backups, and updates with rollback.
+- **Primary Python panel** (`app.py`, Waitress, systemd) — manages one Saturn endpoint, Xray-core routing/cascades, geodata files, Let's Encrypt ACME renewal (`saturn-acme.timer`), backups, and updates with rollback.
 - **Standalone Go server panel** (`saturn-server-panel/`) — zero external Go dependencies (stdlib only), managing multiple isolated Inbounds (each with its own certificate bundle and port), TOTP 2FA, client self-service portal (`/client`), quotas, and scheduled backups.
 
 ### 2. Transport Engines
 
-- **Production transport today:** upstream **TrustTunnel** (`v1.3.1` endpoint, `v1.3.0` client libraries for desktop, Android `.so`, and iOS `.xcframework`, Apache-2.0), supporting HTTP/1.1, HTTP/2, HTTP/3 (QUIC), TLS fingerprinting, anti-DPI, and split tunneling.
+- **Production transport today:** upstream **Saturn** (`v1.3.1` endpoint, `v1.3.0` client libraries for desktop, Android `.so`, and iOS `.xcframework`, Apache-2.0), supporting HTTP/1.1, HTTP/2, HTTP/3 (QUIC), TLS fingerprinting, anti-DPI, and split tunneling.
 - **Next-generation protocol:** **`saturn` (`v0.3.0`)** in Rust (`crates/saturn-core` + `crates/saturn-node`), built directly on `quinn` + `rustls` (`ring`) with TLS 1.3 channel-bound Ed25519 identity and RFC 1928 SOCKS5-over-QUIC proxying.
 
 ### 3. Hexagonal Client Architecture (`saturn-client-shared`)

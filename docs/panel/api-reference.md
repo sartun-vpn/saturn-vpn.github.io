@@ -26,11 +26,11 @@ All administrative routes live beneath the configured panel path (default `/satu
 - **Admin Web UI:** `/` (Overview, Inbounds, Outbounds, Backups, Diagnostics, Settings)
 - **Client Self-Service Portal:** `/client` (authenticated with client VPN credentials; read-only metrics inspection)
 - **Static Assets:** `/web/panel.css`, `/web/panel.js`, `/web/favicon.svg` (cached)
-- **Administrative API:** Token-authenticated endpoints for listing/managing Inbounds, creating/editing/rotating/deleting clients, and exporting native `saturn://` / `saturn://` / `saturn://` / `tt://` links. See [`saturn-server-panel/API.md`](https://github.com/saturn-vpn/saturn-panel/blob/main/saturn-server-panel/API.md) for the complete request/response schema.
+- **Administrative API:** Token-authenticated endpoints for listing/managing Inbounds, creating/editing/rotating/deleting clients, and exporting native `saturn://` links. See [`saturn-server-panel/API.md`](https://github.com/saturn-vpn/saturn-panel/blob/main/saturn-server-panel/API.md) for the complete request/response schema.
 
 ### Rate Limits & Lockouts
 
 - **Per-IP login throttling:** Bounded 256-entry map with oldest-entry eviction prevents memory exhaustion under distributed floods.
 - **PBKDF2 concurrency:** Password verification runs outside the panel mutex so slow hashing never stalls dashboard reads or active sessions.
 - **TOTP replay prevention:** Used 6-digit codes are rejected until their window expires (persisted across restarts); toggling TOTP invalidates `saturn_session`.
-- **Deep links:** Both `saturn://?`, `saturn://?`, and `tt://?` URLs are recognized by `backend.py`, `endpoint.go`, and `web/panel.js`.
+- **Deep links:** Both `saturn://?`, `saturn://?`, and `saturn://v1?` URLs are recognized by `backend.py`, `endpoint.go`, and `web/panel.js`.

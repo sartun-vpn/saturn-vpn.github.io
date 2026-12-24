@@ -6,8 +6,8 @@
 
 | Library | Responsibility |
 | --- | --- |
-| `Saturn.Core` | Domain models, `DeepLinkCodec` (`saturn://`, `saturn://` & `tt://` v1/v2 with 4-byte varint & strict bounds checks), TOML/JSON importers, `RuleMatcher` (conservative non-leaking GeoIP + IPv4/IPv6 CIDR isolation), `RoutingCompiler`, `SubscriptionClient`, `AppState`, and OS port contracts |
-| `Saturn.Engine` | Engine discovery (`saturn_client` & `trusttunnel_client` fallback), SHA-256 verified downloads, deadlock-free version checks, `EngineRunner`, log parsing |
+| `Saturn.Core` | Domain models, `DeepLinkCodec` (`saturn://`, `saturn://` & `saturn://` v1/v2 with 4-byte varint & strict bounds checks), TOML/JSON importers, `RuleMatcher` (conservative non-leaking GeoIP + IPv4/IPv6 CIDR isolation), `RoutingCompiler`, `SubscriptionClient`, `AppState`, and OS port contracts |
+| `Saturn.Engine` | Engine discovery (`saturn_client` & `saturn-client` fallback), SHA-256 verified downloads, deadlock-free version checks, `EngineRunner`, log parsing |
 | `Saturn.Routing` | Local mixed HTTP/HTTPS + SOCKS5 router (`SocksRouter`, `SocksRouter.Http` preserving `CONNECT :80` & IPv6 URIs, `SocksRouter.Udp` fixing TCP control socket leak), live rule reloads, lazy process lookup |
 | `Saturn.Desktop` | `DesktopVpnBackend` combining engine supervision with `Saturn.Routing` |
 | `Saturn.AppLogic` | `ConnectionController` (generation-guarded serialized disconnect/reconnect, Kill Switch preservation on reconnect, `SupportsProxyMode` gating, cancellable `PostConnectAsync`) |

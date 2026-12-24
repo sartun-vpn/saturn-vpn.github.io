@@ -1,6 +1,6 @@
 # iOS Client (`saturn-client-ios` `v2.0.0`)
 
-An open-source native iOS VPN client built with **.NET 10 for iOS (UIKit)** and `NEPacketTunnelProvider`, embedding the upstream **TrustTunnel iOS SDK** (`TrustTunnelClient.xcframework` v1.3.0, Apache-2.0) inside `PacketTunnelExtension`.
+An open-source native iOS VPN client built with **.NET 10 for iOS (UIKit)** and `NEPacketTunnelProvider`, embedding the upstream **Saturn iOS SDK** (`SaturnCore.xcframework` v1.3.0, Apache-2.0) inside `PacketTunnelExtension`.
 
 ## Downloads & Signing
 
@@ -18,7 +18,7 @@ Download builds from [GitHub Releases](https://github.com/saturn-vpn/saturn-clie
 - **MTU Clamping & Mobile Mode:** `iOSVpnBackend.SupportsProxyMode => false`; clamps MTU safely to `576..1400`.
 - **5-Tab UIKit Interface:** `Home` (`CADisplayLink` paused in background, `RemovedOnCompletion = false` halo, haptics), `Servers` (`TableHeaderView`, `BackgroundView`, swipe-to-delete), `Routing`, `Logs`, and `Settings` (Theme, Kill Switch, Engine version, dynamic bundle version). VoiceOver `AccessibilityLabel` on all tabs and primary controls, plus `UIWindowScene`-based alert dialogs and `OpenUrl` error alerts.
 - **App Assets:** Includes full `Assets.xcassets` (`AppIcon.appiconset` + `LaunchLogo.imageset`) and `LaunchScreen.storyboard`.
-- **Deep Links:** Accepts both `saturn://`, `saturn://`, and `tt://` via `CFBundleURLTypes`.
+- **Deep Links:** Accepts both `saturn://`, `saturn://`, and `saturn://` via `CFBundleURLTypes`.
 
 ## Building on macOS
 

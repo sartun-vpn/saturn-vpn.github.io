@@ -1,6 +1,6 @@
 # Control Panel (`saturn-panel`)
 
-**`saturn-panel`** (`saturn-vpn/saturn-panel`, latest release **`26.12.24`**) provides a self-hosted web administration interface for **TrustTunnel / Saturn** VPN endpoints, plus a standalone zero-dependency Go panel (**`saturn-server-panel`**) inside the same repository.
+**`saturn-panel`** (`saturn-vpn/saturn-panel`, latest release **`26.12.24`**) provides a self-hosted web administration interface for **Saturn / Saturn** VPN endpoints, plus a standalone zero-dependency Go panel (**`saturn-server-panel`**) inside the same repository.
 
 ## Two Deployment Models
 
@@ -11,7 +11,7 @@
 
 ## Key Capabilities
 
-- **Client management:** create, edit, bulk-toggle, delete, rotate passwords, per-client HTTP/2 & HTTP/3 limits, and export `saturn://` / `saturn://` / `saturn://` / `tt://` deep links, local QR codes, or TOML.
+- **Client management:** create, edit, bulk-toggle, delete, rotate passwords, per-client HTTP/2 & HTTP/3 limits, and export `saturn://` deep links, local QR codes, or TOML.
 - **TLS & Certificates:** separate admin HTTPS (Caddy or external proxy) and endpoint TLS; supports self-signed pairs, uploaded PEMs, existing paths, or Let's Encrypt HTTP-01 via Certbot (`saturn-acme.timer`).
 - **Routing & cascades:** Xray-core (`v26.11.9`) outbounds (HTTP, SOCKS5, VLESS, VMess, Trojan, Shadowsocks, Saturn cascades) with ordered domain/IP/geodata/port rules.
 - **Security:** PBKDF2-SHA256 passwords, optional TOTP 2FA, IP/CIDR allowlist, CSP + HSTS headers, CSRF protection, bounded rate limits, and activity auditing.
@@ -19,6 +19,6 @@
 
 ## Bundled Component Versions (`26.12.24`)
 
-- **TrustTunnel Endpoint:** `v1.3.1`
-- **TrustTunnel Client:** `v1.3.0`
+- **Saturn Endpoint:** `v1.3.1`
+- **Saturn Client:** `v1.3.0`
 - **Xray-core:** `v26.11.9`

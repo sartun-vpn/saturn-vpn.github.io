@@ -2,7 +2,7 @@
 
 ## Protocol Comparison
 
-| Property | SATURN (`v0.3.0`) | TrustTunnel (`v1.3`) | WireGuard | Shadowsocks / VLESS |
+| Property | SATURN (`v0.3.0`) | Saturn (`v1.3`) | WireGuard | Shadowsocks / VLESS |
 | --- | --- | --- | --- | --- |
 | Primary transport | QUIC v1 (UDP) + TLS 1.3 | HTTP/2 & HTTP/3 over TLS | Raw UDP (Noise_IK) | TCP/UDP/WS/gRPC/XHTTP |
 | Authentication | TLS-bound Ed25519 + Grants | Basic / Proxy auth | Static Curve25519 keys | PSK / UUID |

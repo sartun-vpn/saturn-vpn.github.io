@@ -4,7 +4,7 @@
 
 The **Saturn** endpoint page organizes native TOML settings into four validated tabs:
 
-1. **General** — listen IP/port, `ipv6_available`, `allow_private_network_connections`, `ping_enable`, `speedtesaturn_enable`.
+1. **General** — listen IP/port, `ipv6_available`, `allow_private_network_connections`, `ping_enable`, `speedtest_enable`.
 2. **Protocols** — HTTP/1.1 (required for per-client metrics), HTTP/2, HTTP/3 (QUIC), buffer and window tuning.
 3. **Network** — handshake/connection timeouts, auth failure codes (`407`, `405`, `404`, `403`), per-client connection limits, credentials/rules paths, and native outbound (`direct` or `socks5`).
 4. **Services & advanced** — reverse proxy, ICMP forwarding, Prometheus metrics, HTTPS subscription endpoint, and ordered connection filters.
@@ -13,7 +13,7 @@ Every change shows a validated **TOML diff preview**, writes a backup before app
 
 ### Client Export Formats
 
-- **`saturn://` / `saturn://` / `saturn://` / `tt://` deep link** — import directly into all Saturn desktop/mobile clients (both schemes accepted across panels and clients).
+- **`saturn://` deep link** — import directly into all Saturn desktop/mobile clients (both schemes accepted across panels and clients).
 - **QR code** — generated locally in the browser (no external image services).
 - **TOML** — native client configuration file.
 
@@ -27,7 +27,7 @@ Manage hosts under **TLS & Certificates**:
 
 ## Xray Routing & Cascades
 
-1. Open **Routing** and add outbounds: built-in `direct` (Freedom) and `block` (Blackhole), plus HTTP, SOCKS5, VLESS, VMess, Trojan, Shadowsocks, or **Saturn cascades** (up to 32 upstream TrustTunnel/Saturn clients on local SOCKS5 ports).
+1. Open **Routing** and add outbounds: built-in `direct` (Freedom) and `block` (Blackhole), plus HTTP, SOCKS5, VLESS, VMess, Trojan, Shadowsocks, or **Saturn cascades** (up to 32 upstream Saturn/Saturn clients on local SOCKS5 ports).
 2. Upload custom `.dat` geodata files with optional SHA-256 verification.
 3. Define ordered rules:
    - Domains: `domain:example.org`, `full:app.example.org`, `regexp:...`, `geosite:category-ads-all`, `ext:custom.dat:group`

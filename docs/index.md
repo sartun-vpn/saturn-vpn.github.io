@@ -34,7 +34,7 @@ features:
     details: Ordered domain, keyword, regex, IP/CIDR, port, and process routing rules with live hot-reload in Proxy mode and compiled exclusions in TUN mode.
   - icon: 🔗
     title: Universal Deep Links
-    details: Seamless onboarding with saturn://, saturn://, and tt:// links (v1 & v2), TOML configs, QR codes, and HTTPS auto-updating subscriptions.
+    details: Seamless onboarding with saturn://, saturn://, and saturn:// links (v1 & v2), TOML configs, QR codes, and HTTPS auto-updating subscriptions.
   - icon: 🔒
     title: Native OS Secret Vaults
     details: Credentials stay encrypted at rest with Windows DPAPI, macOS Keychain, Android Keystore (AES-256-GCM), and iOS Keychain Sharing.
@@ -65,4 +65,4 @@ Add `--domain panel.example.com` for automatic HTTPS via Caddy, or `--local` for
 
 ## Attribution
 
-The desktop and mobile clients and `saturn-panel` integrate the upstream [TrustTunnel](https://github.com/TrustTunnel/TrustTunnel) endpoint (`v1.3.1`) and [TrustTunnelClient](https://github.com/TrustTunnel/TrustTunnelClient) engine (`v1.3.0`) under the Apache-2.0 License alongside our independent next-generation **SATURN** protocol written in Rust.
+The desktop and mobile clients and `saturn-panel` integrate the upstream [Saturn](https://github.com/saturn-vpn/saturn) endpoint (`v1.3.1`) and [saturn-client](https://github.com/saturn-vpn/saturn) engine (`v1.3.0`) under the Apache-2.0 License alongside our independent next-generation **SATURN** protocol written in Rust.

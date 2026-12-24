@@ -118,7 +118,7 @@ export default defineConfig({
       text: 'Edit this page on GitHub',
     },
     footer: {
-      message: 'Released under the MIT License (clients & protocol) and Apache-2.0 (saturn-panel & TrustTunnel engine).',
+      message: 'Released under the MIT License (clients & protocol) and Apache-2.0 (saturn-panel & Saturn engine).',
       copyright: 'Copyright © 2026 Saturn Contributors',
     },
   },

@@ -35,7 +35,7 @@ sudo saturn info
    - On an IP-only server, the endpoint uses the server IP and generates a self-signed certificate embedded directly in exported client links.
    - With `--domain`, the endpoint defaults to port **8443** (TCP, plus UDP if you enable HTTP/3) because Caddy owns port 443.
 3. Open the endpoint port in your cloud/host firewall.
-4. Go to **Clients**, create a user, and export a **`saturn://` / `saturn://` / `saturn://` / `tt://` deep link** or QR code.
+4. Go to **Clients**, create a user, and export a **`saturn://` deep link** or QR code.
 
 ## 3. Connect from a Client
 
@@ -46,7 +46,7 @@ Download the latest release for your platform:
 - [Android (`saturn-client-android` v2.0.0)](/clients/android) — Install the signed `arm64` APK (or `x64` for emulators).
 - [iOS (`saturn-client-ios` v2.0.0)](/clients/ios) — Re-sign the unsigned IPA with your Apple Developer team or test the Simulator `.app`.
 
-Paste your `saturn://`, `saturn://`, or `tt://` link into the app (or click it directly to trigger the OS URL handler), then tap the central kinetic orb to connect.
+Paste your `saturn://`, `saturn://`, or `saturn://` link into the app (or click it directly to trigger the OS URL handler), then tap the central kinetic orb to connect.
 
 ## Next Steps
 

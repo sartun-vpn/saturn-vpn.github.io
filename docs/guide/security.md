@@ -31,7 +31,7 @@ Security across **Saturn** relies exclusively on standard cryptographic primitiv
 
 - All release workflows use scoped leasaturn-privilege permissions (`contents: read` for build/test jobs, `contents: write` only in isolated release jobs).
 - Every GitHub release attaches `SHA256SUMS.txt`.
-- Upstream TrustTunnel engine downloads (`fetch-engine.ps1`, `fetch-engine.sh`, E2E scripts) verify pinned SHA-256 digests before extraction.
+- Upstream Saturn engine downloads (`fetch-engine.ps1`, `fetch-engine.sh`, E2E scripts) verify pinned SHA-256 digests before extraction.
 - Android release APKs/AABs are signed from repository secrets and verified with `apksigner verify`.
 
 ## Reporting Vulnerabilities

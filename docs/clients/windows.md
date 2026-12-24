@@ -17,12 +17,12 @@ A modern, minimal VPN client for Windows 10/11 (x64) built with **WPF** and **.N
 
 ## Modes
 
-- **Apps & Web (Proxy, default):** Runs TrustTunnel Client on a local SOCKS5 listener behind the built-in mixed HTTP/HTTPS + SOCKS5 router (`Saturn.Routing`) and configures WinINet system proxy. No administrator rights required; hot-reloads routing rules instantly.
+- **Apps & Web (Proxy, default):** Runs Saturn Client on a local SOCKS5 listener behind the built-in mixed HTTP/HTTPS + SOCKS5 router (`Saturn.Routing`) and configures WinINet system proxy. No administrator rights required; hot-reloads routing rules instantly.
 - **Whole Device (TUN):** Uses the bundled **Wintun** virtual adapter for TCP, UDP, and ICMP system-wide tunneling with split-tunneling exclusions. Prompts for UAC elevation.
 
 ## Key Features
 
-- **Deep links & import:** `saturn://`, `saturn://`, and `tt://` (v1 & v2), TOML configs, subscription JSON/URL, file, clipboard.
+- **Deep links & import:** `saturn://`, `saturn://`, and `saturn://` (v1 & v2), TOML configs, subscription JSON/URL, file, clipboard.
 - **Routing:** ordered rules by domain/subdomain, keyword, regex, IP/CIDR (`geoip:ru`, `geoip:cn`, `geoip:private`), port/range, process name (IPv4 & IPv6 owner lookup), and TCP/UDP protocol.
 - **Security:** Windows DPAPI (`CRYPTPROTECT_UI_FORBIDDEN`), SID-restricted single-instance named pipe (`PipeSecurity`), and PIN-free `SHA-256` verified engine fetcher (`scripts/fetch-engine.ps1`).
 - **UX:** Auto-connect server selector, live speed sparkline, ping indicator, system tray with Connect/Cancel/Disconnect, rotating logs, and dark/light/system themes.
